@@ -1,4 +1,4 @@
-**By Yash and (PARTNER NAME)**
+**By Yash and Subhan**
 
 ---
 
