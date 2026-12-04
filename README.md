@@ -196,7 +196,7 @@ times, at a significance level of 0.05.
 **Does tempo missingness depend on genre?** Yes. Genre is categorical, so
 we used the **total variation distance (TVD)** as the test statistic. The
 observed TVD was **0.154**, and no shuffled dataset came close
-(**p-value about 0.000**), so we reject the null that genre distributions
+(**p-value < 0.001**), so we reject the null that genre distributions
 are the same. Classical makes up 31% of tempo-missing tracks but only 16%
 of the rest:
 
@@ -253,7 +253,7 @@ We tested our central question on the 4,859 tracks whose artist was matched.
 ></iframe>
 
 **Result:** the observed difference was **+0.023**, and no shuffle produced
-a difference that large (**p-value about 0.000**). We **reject the null
+a difference that large (**p-value < 0.001**). We **reject the null
 hypothesis**. Pooled across the five genres, big-artist tracks appear more
 danceable on average.
 
@@ -340,8 +340,10 @@ chosen because of how the music and data are produced:
    credit composers *and* performers, house tracks often credit remixers or
    featured vocalists, and country tracks are usually a single artist.
 3. **Artist `followers`.** Pop and hip-hop artists have much larger
-   audiences than classical or country artists. Unmatched artists get 0,
-   since an artist we can't find is most likely very small.
+   audiences than classical or country artists. The 57 tracks whose artist
+   wasn't matched keep a missing follower count in the cleaned data. For
+   the model, we fill those missing values with 0, since an artist we can't
+   find is most likely very small.
 4. **`tempo_missing` indicator.** Our missingness analysis showed tempo is
    missing far more often for classical music. So the *fact that tempo
    couldn't be measured* is itself a clue about genre.
@@ -407,7 +409,7 @@ since tags drive playlist placement.
 
 **Result:** precision was **0.781** for small-artist tracks and **0.859**
 for big-artist tracks, a difference of **0.078**. No shuffle produced a gap
-that large (**p-value about 0.000**), so we **reject the null
+that large (**p-value < 0.001**), so we **reject the null
 hypothesis**. The model appears to be **less precise for smaller
 artists**. Likely reasons are that follower count is one of the model's
 features, and that the two groups have different genre mixes. A fairer
